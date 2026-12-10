@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thirds with Bass — Piano Score &amp; Chord Cipher</title>
+  <script src="https://cdn.jsdelivr.net/npm/abcjs@6.4.3/dist/abcjs-basic-min.js"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      color: #1a1a1a;
+      background: #fff;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    h1 {
+      font-size: 1.5rem;
+      margin: 0 0 0.25rem 0;
+    }
+    .subtitle {
+      color: #6b7280;
+      font-size: 0.95rem;
+      margin: 0;
+    }
+    button.print-btn {
+      background: #111827;
+      color: #fff;
+      border: none;
+      padding: 0.6rem 1.1rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    button.print-btn:hover {
+      background: #374151;
+    }
+    #paper {
+      margin: 1rem 0;
+    }
+    .notes-box {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-top: 1.5rem;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+    @media print {
+      button.print-btn { display: none; }
+      body { margin: 0; padding: 0.5in; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Thirds with Bass</h1>
+      <p class="subtitle">Tips: Piano Improvisation for Beginners — Score &amp; Chord Cipher</p>
+    </div>
+    <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+  </header>
+
+  <div id="paper"></div>
+
+  <div class="notes-box">
+    <strong>Practice Guide:</strong>
+    <ul>
+      <li><strong>Left Hand:</strong> Plays the bass + chord foundation moving down (<strong>Cm → B♭ → A♭ → G</strong>).</li>
+      <li><strong>Right Hand:</strong> Plays parallel 3rds above the bass note, then alternates with 3rds above the left-hand thumb.</li>
+    </ul>
+  </div>
+
+  <script>
+    const abcNotation = `
+X:1
+T:Thirds with Bass
+C:Beginner Piano Lesson
+M:4/4
+L:1/4
+Q:1/4=80
+%%staves {RH LH}
+V:RH clef=treble name="Right Hand"
+V:LH clef=bass name="Left Hand"
+K:Cm
+[V:RH] "Cm" [ce]2 [df]2 | "Bb" [Bd]2 [ce]2 | "Ab" [Ac]2 [Bd]2 | "G" [G=B]4 |]
+[V:LH] [C,G,D]4 | [B,,F,C]4 | [A,,E,B,]4 | [G,,D,=B,]4 |]
+`;
+
+    ABCJS.renderAbc("paper", abcNotation, {
+      responsive: "resize",
+      staffwidth: 820,
+      add_classes: true
+    });
+  </script>
+</body>
+</html>

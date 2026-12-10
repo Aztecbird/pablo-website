@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Easy Modulation Exercise (Circle of Fifths) — Piano Score &amp; Chord Cipher</title>
+  <script src="https://cdn.jsdelivr.net/npm/abcjs@6.4.3/dist/abcjs-basic-min.js"></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1.5rem; color: #1a1a1a; background: #fff; }
+    header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e5e7eb; padding-bottom: 1rem; margin-bottom: 1.5rem; }
+    h1 { font-size: 1.5rem; margin: 0 0 0.25rem 0; }
+    .subtitle { color: #6b7280; font-size: 0.95rem; margin: 0; }
+    button.print-btn { background: #111827; color: #fff; border: none; padding: 0.6rem 1.1rem; border-radius: 6px; font-size: 0.9rem; cursor: pointer; }
+    button.print-btn:hover { background: #374151; }
+    #paper { margin: 1rem 0; }
+    .notes-box { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1rem 1.25rem; margin-top: 1.5rem; font-size: 0.92rem; line-height: 1.5; }
+    @media print { button.print-btn { display: none; } body { margin: 0; padding: 0.5in; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Easy Modulation Exercise (Circle of Fifths)</h1>
+      <p class="subtitle">Tips: Piano Improvisation for Beginners — Score &amp; Chord Cipher</p>
+    </div>
+    <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+  </header>
+  <div id="paper"></div>
+  <div class="notes-box">
+    <strong>Practice Guide:</strong> From any Major chord, move <strong>1 whole tone up</strong> to a Dominant 7th (keeping your thumb fixed), then resolve to the next Major chord. Cycle all the way from <strong>C</strong> back to <strong>C</strong>.
+  </div>
+  <script>
+    const abcNotation = `
+X:1
+T:Easy Modulation Exercise (Circle of Fifths)
+C:Beginner Piano Lesson
+M:4/4
+L:1/4
+Q:1/4=76
+%%staves {LH}
+V:LH clef=bass name="Left Hand"
+K:C
+[V:LH] "C" [C,E,G,]4 | "D7" [D,^F,A,C]4 | "G" [G,,B,,D,]4 | "A7" [A,,^C,E,G,]4 |
+[V:LH] "D" [D,^F,A,]4 | "E7" [E,^G,B,D]4 | "A" [A,,^C,E,]4 | "B7" [B,,^D,^F,A,]4 |
+[V:LH] "E" [E,^G,B,]4 | "F#7" [^F,,^A,,^C,E,]4 | "B" [B,,^D,^F,]4 | "C#7" [^C,^E,^G,B,]4 |
+[V:LH] "F#" [^F,,^A,,^C,]4 | "Ab7" [_A,,C,_E,_G,]4 | "Db" [_D,F,_A,]4 | "Eb7" [_E,G,_B,_D]4 |
+[V:LH] "Ab" [_A,,C,_E,]4 | "Bb7" [_B,,D,F,_A,]4 | "Eb" [_E,G,_B,]4 | "F7" [F,,A,,C,_E,]4 |
+[V:LH] "Bb" [_B,,D,F,]4 | "C7" [C,E,G,_B,]4 | "F" [F,,A,,C,]4 | "G7" [G,,B,,D,F,]4 | "C" [C,E,G,]4 |]
+`;
+    ABCJS.renderAbc("paper", abcNotation, { responsive: "resize", staffwidth: 820, add_classes: true });
+  </script>
+</body>
+</html>
